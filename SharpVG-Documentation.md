@@ -1,2 +1,1 @@
-# SharpVG Documentation
-
+# Getting Started
