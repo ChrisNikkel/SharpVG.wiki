@@ -2,7 +2,7 @@
 
 ## Getting Started
  - [Introduction](Introduction)
- - [Why SharpVG?](Why SharpVG?)
+ - [Why SharpVG?](Why SharpVG)
 
 ## Fundamentals
  - [Length](Length)
