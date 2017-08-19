@@ -1,8 +1,8 @@
 # Creating a line
 
 ```F#
-let start = Point.ofInts (5, 5)
-let finish =  Point.ofInts (60, 60)
+let start = Point.ofInts (5, 0)
+let finish =  Point.ofInts (60, 9)
 
 let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0
 
@@ -13,5 +13,5 @@ Line.create start finish
   |> printf "%A"
 ```
 ```html
-<line stroke="blue" stroke-width="3" fill="cyan" opacity="1" x1="5" y1="5" x2="60" y2="60"/>
+<line stroke="blue" stroke-width="3" fill="cyan" opacity="1" x1="5" y1="0" x2="60" y2="9"/>
 ```
