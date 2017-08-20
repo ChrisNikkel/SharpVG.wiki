@@ -47,6 +47,6 @@ printfn "length1 = %A" <| Length.toString length2
 
 ### Output
 ```
-length1 = 10
-length1 = 100%
+length1 = "10"
+length1 = "100%"
 ```
