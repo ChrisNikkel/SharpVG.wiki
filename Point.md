@@ -34,8 +34,15 @@ type Point =
 
 ### Example
 ```F#
+let point1 = Point.ofInts (20, 30)
+let point2 = Point.ofFloats (25.0, 10.4)
+
+printfn "%A" <| Point.toString point1
+printfn "%A" <| Point.toString point2
 ```
 
 ### Output
 ```
+20,30
+25,10.4
 ```
