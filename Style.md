@@ -32,26 +32,41 @@ type Style =
 | `Style.withStroke` | `Color -> Style -> Style` | adds a stroke color attribute to a style |
 | `Style.withStrokeWidth` | `Length -> Style -> Style` | adds a stroke width attribute to a style |
 | `Style.withOpacity` | `float -> Style -> Style` | adds a opacity attribute to a style |
-| `Style.create` | `Color -> Color -> Length -> float -> Style` | creates a new style with a fill, stroke, stroke width, and opacity |
-| `Style.createNamed` | `Color -> Color -> Length -> float name -> Style` | creates a new style with values for all attributes and a name |
+| `Style.create` | `Color -> Color -> Length -> float -> Style` | creates a new style with a fill color, stroke color, stroke width, and opacity |
+| `Style.createNamed` | `Color -> Color -> Length -> float -> name -> Style` | creates a new style with a fill color, stroke color, stroke width, opacity, and a name |
+| `Style.createWithFill` | `Color -> Style` | creates a style with the specified fill color |
+| `Style.createWithStroke` | `Color -> Style` | creates a style with the specified stroke color |
+| `Style.createWithStrokeWidth` | `Length -> Style` | creates a style with the specified stroke width |
+| `Style.createWithOpacity` | `Color -> Style` | creates a style with the specified opacity |
+| `Style.isNamed` | `Style -> bool` | returns true if the style is named |
+| `Style.toString` | `Style -> string` | converts a style to a string appropriate for attributes |
+| `Style.toCssString` | `Style -> string` | converts a style to a string appropriate for css |
+| `Styles.toString` | `Seq<Style> -> Tag` | converts a sequence of styles into a string via CDATA |
+| `Styles.named` | `Seq<Style> -> seq<Style>` | removes all unnamed styles in a sequence |
 
 ## Usage
 
 ### Example
 ```F#
-let area1 = Area.ofInts (20, 30)
-let area2 = Area.ofFloats (25.0, 10.4)
-let point1, point2 = Point.ofInts (10, 10), Point.ofInts(20, 25)
-let area3 = Area.fromPoints point1 point2
+let style1 =
+  Style.createWithName "Default"
+    |> Style.withFill (Color.ofName Colors.Blue)
+    |> Style.withStroke (Color.ofName Colors.Aqua)
+    |> Style.withOpacity 0.5
 
-printfn "area1 = %A" <| Area.toString area1
-printfn "area2 = %A" <| Area.toString area2
-printfn "area3 = %A" <| Area.toString area3
+let color = Color.ofPercents (0.5, 0.5, 0.5)
+let style2 = Style.createNamed color color Length.one 1.0 "Boring"
+
+let styles = seq { yield style1; yield style2; }
+
+printfn "style1 = %A" <| Style.toString style1
+printfn "style2 = %A" <| Style.toCssString style2
+printfn "styles = %A" <| Styles.toString styles
 ```
 
 ### Output
 ```
-area1 = "20,30"
-area2 = "25,10.4"
-area3 = "10,15"
+style1 = "stroke:aqua;fill:blue;opacity:0.5"
+style2 = ".Boring {stroke:(0.5%,0.5%,0.5%);stroke-width:1;fill:(0.5%,0.5%,0.5%);opacity:1}"
+styles = "<style type="text/css"><![CDATA[.Default {stroke:aqua;fill:blue;opacity:0.5} .Boring {stroke:(0.5%,0.5%,0.5%);stroke-width:1;fill:(0.5%,0.5%,0.5%);opacity:1}]]></style>"
 ```
