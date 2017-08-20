@@ -1,8 +1,3 @@
-| Command | Description |
-| --- | --- |
-| git status | List all new or modified files |
-| git diff | Show file differences that haven't been staged |
-
 # Type Definition
 
 ```F#
@@ -10,7 +5,8 @@ type Length =
     | UserSpace of float
     | Pixels of int
     | Em of float
-    | Percent of float```
+    | Percent of float
+```
 
 # Description
 
@@ -18,20 +14,21 @@ type Length =
 
 # Constants
 
-| Constant | Description |
-| --- | --- |
-| `empty` | zero length |
-| `full` | 100% length |
+| Constant | Type | Description |
+| --- | --- | --- |
+| `Length.empty` | Length | zero length |
+| `Length.full` | Length | 100% length |
 
 # Functions
 
-| Function | Description |
-| --- | --- |
-| `ofUserSpace` | takes a float and |
-
-| Command | Description |
-| --- | --- |
-| git status | List all new or modified files |
-| git diff | Show file differences that haven't been staged |
-
+| Function | Signature | Description |
+| --- | --- | --- |
+| `Length.ofUserSpace` | `float -> Length` | creates a length specified with a distance in user space |
+| `Length.ofPixels` | `int -> Length` | creates a length specified with a distance in pixels |
+| `Length.ofFloat` | `float -> Length` | creates a length specified with a distance in user space (alias for `ofUserSpace`) |
+| `Length.ofInt` | `int -> Length` | creates a length specified with an integer distance in user space |
+| `Length.ofEm` | `float -> Length` | creates a length specified with a distance in Ems |
+| `Length.ofPercent` | `float -> Length` | creates a length specified with percentage based distance |
+| `Length.toString` | `Length -> string` | converts length to the standard SVG string representation |
+| `Length.toFloat` | `Length -> float` | unboxes the length value |
 # Usage
