@@ -46,7 +46,7 @@ printfn "point3 = %A" <| Point.toString point3
 
 ### Output
 ```
-point1 = 20,30
-point2 = 25,10.4
-point3 = 5.5em,10.3em
+point1 = "20,30"
+point2 = "25,10.4"
+point3 = "5.5em,10.3em"
 ```
