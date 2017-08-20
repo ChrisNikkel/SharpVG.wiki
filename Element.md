@@ -27,7 +27,7 @@ type Element = {
 
 ## Description
 
-`Element` is the container that holds a SVG tag.
+`Element` is the container that holds a SVG tag along with its properties such as the [Style](Style), [Transform](Transform), and [Animation](Animation).  
 
 ## Functions
 
