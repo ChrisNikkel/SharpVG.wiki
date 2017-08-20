@@ -1,6 +1,6 @@
 # Length
 
-## Type Definition
+## Definition
 
 ```F#
 type Length =
