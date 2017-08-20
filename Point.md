@@ -28,7 +28,7 @@ type Point =
 | `Point.ofFloats` | `float * float -> Point` | creates a point in user space from a pair of floats |
 | `Point.ofInts` | `int * int -> Point` | creates a point in user space from a pair of ints |
 | `Point.toFloat` | `Point -> float * float` | unboxes the float values |
-| `Point.toString | `Point -> string` | converts a point to a string |
+| `Point.toString` | `Point -> string` | converts a point to a string |
 
 ## Usage
 
