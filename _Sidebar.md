@@ -1,7 +1,7 @@
 # Table of Contents
 
 ## Getting Started
- - [Introduction](Introduction)
+ - [Introduction](Home)
 
 ## Fundamentals
  - [Length](Length)
