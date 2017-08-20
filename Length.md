@@ -1,4 +1,6 @@
-# Type Definition
+# Length
+
+## Type Definition
 
 ```F#
 type Length =
@@ -8,18 +10,18 @@ type Length =
     | Percent of float
 ```
 
-# Description
+## Description
 
 `Length` is used to described a distance in coordinate space often from the origin.  It is the foundation to other base types such as [Point](Point) and [Area](Area).
 
-# Constants
+## Constants
 
 | Constant | Type | Description |
 | --- | --- | --- |
 | `Length.empty` | Length | zero length |
 | `Length.full` | Length | 100% length |
 
-# Functions
+## Functions
 
 | Function | Signature | Description |
 | --- | --- | --- |
@@ -32,9 +34,9 @@ type Length =
 | `Length.toString` | `Length -> string` | converts length to the standard SVG string representation |
 | `Length.toFloat` | `Length -> float` | unboxes the length value |
 
-# Usage
+## Usage
 
-## Example
+### Example
 ```F#
 let length1 = Length.ofFloat 10.0
 let length2 = Length.full
@@ -42,7 +44,7 @@ printf "%A" <| Length.toString length1
 printf "%A" <| Length.toString length2
 ```
 
-## Output
+### Output
 ```
 10
 100%
