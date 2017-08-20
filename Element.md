@@ -33,7 +33,7 @@ type Element = {
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Element.Create` | `BaseElement` | creates an element from a base element |
+| `Element.Create` | `BaseElement -> Element` | creates an element from a base element |
 
 ## Usage
 
