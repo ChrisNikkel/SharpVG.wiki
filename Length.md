@@ -40,6 +40,7 @@ type Length =
 ```F#
 let length1 = Length.ofFloat 10.0
 let length2 = Length.full
+
 printf "%A" <| Length.toString length1
 printf "%A" <| Length.toString length2
 ```
