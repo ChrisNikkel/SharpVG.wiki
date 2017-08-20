@@ -1,6 +1,6 @@
 # Area
 
-## Type Definition
+## Definition
 
 ```F#
 type Area =
