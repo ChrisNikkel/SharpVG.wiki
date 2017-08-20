@@ -27,7 +27,7 @@ type Element = {
 
 ## Description
 
-`Element` is the container that holds a SVG tag along with its properties such as the [Style](Style), [Transform](Transform), and [Animation](Animation).  
+`Element` is the container that holds a SVG tag along with its properties such as the [Style](Style), [Transform](Transform), and [Animation](Animation).  All basic elements need to pass through an Element before being add to via (Svg)[Svg] module.
 
 ## Functions
 
