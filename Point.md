@@ -12,7 +12,7 @@ type Point =
 
 ## Description
 
-`Point` is used to described a location in coordinate space.  It uses [Length](Length) to describe its location however also has helper functions for creating points in user space.
+`Point` is used to described a location in coordinate space.  It uses [Length](Length) to describe its location and also has helper functions for creating points in user space.
 
 ## Constants
 
