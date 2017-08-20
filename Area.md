@@ -26,7 +26,7 @@ type Area =
 | --- | --- | --- |
 | `Area.create` | `Length -> Length -> Area` | creates an area at a specified location |
 | `Area.ofFloats` | `float * float -> Area` | creates an area in user space from a pair of floats |
-| `Area.ofInts` | `int * int -> Point` | creates an area in user space from a pair of ints |
+| `Area.ofInts` | `int * int -> Area` | creates an area in user space from a pair of ints |
 | `Area.fromPoints` | `Point -> Point -> Area` | converts a pair of Points to an area |
 | `Area.toFloats` | `Area -> float * float` | unboxes the float values |
 | `Area.toString` | `Area -> string` | converts an area to a string |
