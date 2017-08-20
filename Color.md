@@ -55,7 +55,7 @@ printfn "color3 = %A" <| Color.toString color3
 
 ### Output
 ```
-area1 = "aqua"
-area2 = "(0,125,200)"
-area3 = "(100%,25%,15%)"
+color1 = "aqua"
+color2 = "(0,125,200)"
+color33 = "(100%,25%,15%)"
 ```
