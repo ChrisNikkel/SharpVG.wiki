@@ -1,6 +1,6 @@
 # Point
 
-## Type Definition
+## Definition
 
 ```F#
 type Point =
