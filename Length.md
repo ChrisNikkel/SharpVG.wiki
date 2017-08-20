@@ -31,4 +31,19 @@ type Length =
 | `Length.ofPercent` | `float -> Length` | creates a length specified with percentage based distance |
 | `Length.toString` | `Length -> string` | converts length to the standard SVG string representation |
 | `Length.toFloat` | `Length -> float` | unboxes the length value |
+
 # Usage
+
+## Example
+```F#
+let length1 = Length.ofFloat 10.0
+let length2 = Length.full
+printf "%A" <| Length.toString length1
+printf "%A" <| Length.toString length2
+```
+
+## Output
+```
+10
+100%
+```
