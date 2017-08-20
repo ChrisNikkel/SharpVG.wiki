@@ -47,7 +47,7 @@ printfn "area3 = %A" <| Area.toString area3
 
 ### Output
 ```
-area1 = 20,30
-area2 = 25,10.4
-area3 = 10,15
+area1 = "20,30"
+area2 = "25,10.4"
+area3 = "10,15"
 ```
