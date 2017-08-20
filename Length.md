@@ -31,8 +31,8 @@ type Length =
 | `Length.ofInt` | `int -> Length` | creates a length specified with an integer distance in user space |
 | `Length.ofEm` | `float -> Length` | creates a length specified with a distance in Ems |
 | `Length.ofPercent` | `float -> Length` | creates a length specified with percentage based distance |
-| `Length.toString` | `Length -> string` | converts length to the standard SVG string representation |
-| `Length.toFloat` | `Length -> float` | unboxes the length value |
+| `Length.toString` | `Length -> string` | converts a length to a string |
+| `Length.toFloat` | `Length -> float` | unboxes a length value |
 
 ## Usage
 
