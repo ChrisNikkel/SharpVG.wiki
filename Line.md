@@ -12,7 +12,7 @@ type Line =
 
 ## Description
 
-`Line` is used to create a line between two points
+`Line` is used to create a [SVG line](https://www.w3.org/TR/SVG/shapes.html#LineElement) between two points
 
 ## Functions
 
