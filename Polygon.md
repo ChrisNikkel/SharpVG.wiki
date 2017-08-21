@@ -8,7 +8,7 @@ seq<Points>
 
 ## Description
 
-`Polygon` is used to create a [polygon](https://www.w3.org/TR/SVG/shapes.html#PolygonElement)
+`Polygon` is used to create a [SVG polygon](https://www.w3.org/TR/SVG/shapes.html#PolygonElement)
 
 ## Functions
 
