@@ -60,8 +60,18 @@ type Element = {
 
 ### Example
 ```F#
+let center = Point.ofInts (60, 60)
+let radius = Length.ofInt 50
+let style = Style.createNamed color color Length.one 1.0 "Simple"
+
+Circle.create center radius
+  |> Element.ofCircle
+  |> Element.withStyle style
+  |> Element.toString
+  |> printf "%A"
 ```
 
 ### Output
 ```
+"<circle class="Simple" r="50" cx="60" cy="60"/>"
 ```
