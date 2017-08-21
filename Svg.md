@@ -23,16 +23,16 @@ type Svg = {
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Svg.ofSeq` | `seq<Element> -> Svg` | |
-| `Svg.ofList` | `list<Element> -> Svg` | |
-| `Svg.ofArray` | `array<Element> -> Svg` | |
-| `Svg.ofElement` | `Element -> Svg` | |
-| `Svg.ofGroup` | `Group -> Svg` | |
-| `Svg.ofPlot` | `Plot -> Svg` | |
-| `Svg.withSize` | `Area -> Svg -> Svg` | |
-| `Svg.withViewbox` | `Point -> Area -> Svg -> Svg` | |
-| `Svg.toString` | `Svg -> string` | |
-| `Svg.toHtml` | `Svg -> string -> string` | |
+| `Svg.ofSeq` | `seq<Element> -> Svg` | create a Svg from a sequence of elements |
+| `Svg.ofList` | `list<Element> -> Svg` | create a Svg from a list of elements |
+| `Svg.ofArray` | `array<Element> -> Svg` | create a Svg from an array of elements |
+| `Svg.ofElement` | `Element -> Svg` | create a Svg from an [Element](Element) |
+| `Svg.ofGroup` | `Group -> Svg` | create a Svg from a [Group](Group) |
+| `Svg.ofPlot` | `Plot -> Svg` | create a Svg from a [Plot](Plot) |
+| `Svg.withSize` | `Area -> Svg -> Svg` | add a size to a Svg |
+| `Svg.withViewbox` | `Point -> Area -> Svg -> Svg` | add an offset and size to a Svg |
+| `Svg.toString` | `Svg -> string` | convert a Svg to a string |
+| `Svg.toHtml` | `Svg -> string -> string` | convert a Svg to a html document |
 
 ## Usage
 
