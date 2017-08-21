@@ -12,7 +12,7 @@ type Circle =
 
 ## Description
 
-`Circle` is used to create a circle
+`Circle` is used to create a [SVG circle](https://www.w3.org/TR/SVG/shapes.html#CircleElement).
 
 ## Functions
 
