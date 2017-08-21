@@ -13,7 +13,7 @@ type Image =
 
 ## Description
 
-`Image` is used to create a [SVG inage](https://www.w3.org/TR/SVG/struct.html#ImageElement).
+`Image` is used to create a [SVG image](https://www.w3.org/TR/SVG/struct.html#ImageElement).
 
 ## Functions
 
