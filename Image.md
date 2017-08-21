@@ -28,15 +28,13 @@ type Image =
 ```F#
 let upperLeft =  Point.ofInts (55, 45)
 let area =  Area.ofInts (100, 50)
-let style = Style.create (Name Colors.White) (Name Colors.Black) (Length.ofInt 1) 1.0
 
 Image.create upperLeft area "image.png"
   |> Element.ofImage
-  |> Element.withStyle style
   |> Element.toString
   |> printf "%s"
 ```
 
 ### Output
 ```html
-<image stroke="black" stroke-width="1" fill="white" opacity="1" x="55" y="45" height="50" width="100" xlink:href="image.png"/>
+<image x="55" y="45" height="50" width="100" xlink:href="image.png"/>
