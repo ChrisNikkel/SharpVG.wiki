@@ -51,7 +51,7 @@ Circle.create center radius
 ```
 
 ### Output
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
