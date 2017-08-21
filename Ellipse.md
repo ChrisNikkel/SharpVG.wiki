@@ -18,7 +18,7 @@ type Ellipse =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Ellipse.create` | `Point -> Length -> Ellipse` | create a Ellipse with a specified center and radius |
+| `Ellipse.create` | `Point -> Length -> Ellipse` | create a Ellipse with a specified [Point](Point) for the center and a [Length](Length) of the radius |
 | `Ellipse.toString` | `Ellipse -> string` | convert a Ellipse to a string |
 
 ## Usage
