@@ -18,7 +18,7 @@ type Circle =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Circle.create` | `Point -> Length -> Circle` | create a circle with a specified center and radius |
+| `Circle.create` | `Point -> Length -> Circle` | create a Ellipse with a specified [Point](Point) for the center and a [Length](Length) of the radius |
 | `Circle.toString` | `Circle -> string` | convert a Circle to a string |
 
 ## Usage
