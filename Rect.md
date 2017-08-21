@@ -18,7 +18,7 @@ type Rect =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Rect.create` | `Point -> Area -> Rect` | create a Rect with a specified upper left corner and area |
+| `Rect.create` | `Point -> Area -> Rect` | create a Rect with a specified [Point](Point) for the upper left corner and [Area](Area) |
 | `Rect.toString` | `Rect -> string` | convert a Rect to a string |
 
 ## Usage
