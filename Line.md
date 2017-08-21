@@ -1,5 +1,29 @@
-# Creating a line
+# Line
 
+## Definition
+
+```F#
+type Line =
+    {
+        Point1: Point
+        Point2: Point
+    }
+```
+
+## Description
+
+`Line` is used to create a line between two points
+
+## Functions
+
+| Function | Signature | Description |
+| --- | --- | --- |
+| `Line.create` | `Point -> Point -> Line` | create a line from two points |
+| `Line.toString` | `Line -> string` | convert a Line to a string |
+
+## Usage
+
+### Example
 ```F#
 let start = Point.ofInts (5, 0)
 let finish =  Point.ofInts (60, 9)
@@ -12,6 +36,8 @@ Line.create start finish
   |> Element.toString
   |> printf "%A"
 ```
+
+### Output
 ```html
 <line stroke="blue" stroke-width="3" fill="cyan" opacity="1" x1="5" y1="0" x2="60" y2="9"/>
 ```
