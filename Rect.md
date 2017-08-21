@@ -12,7 +12,7 @@ type Rect =
 
 ## Description
 
-`Rect` is used to create a [SVG rectangle](https://www.w3.org/TR/SVG/rect.html)
+`Rect` is used to create a [SVG rectangle](https://www.w3.org/TR/SVG/shapes.html#RectElement).
 
 ## Functions
 
