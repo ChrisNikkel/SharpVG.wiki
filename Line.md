@@ -18,7 +18,7 @@ type Line =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Line.create` | `Point -> Point -> Line` | create a line from two points |
+| `Line.create` | `Point -> Point -> Line` | create a line from two [Points](Point) |
 | `Line.toString` | `Line -> string` | convert a Line to a string |
 
 ## Usage
