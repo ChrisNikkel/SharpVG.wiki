@@ -20,10 +20,10 @@
  - [Text](Text)
  - [Polygon](Polygon)
  - [Polyline](Polyline)
- - [Path](Path)
  - [Image](Image)
 
 ## Advanced Elements
+ - [Path](Path)
  - [Group](Group)
  - [Transform](Transform)
 
