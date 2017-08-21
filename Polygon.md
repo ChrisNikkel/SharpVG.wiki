@@ -21,13 +21,18 @@ seq<Points>
 
 ### Example
 ```F#
-let upperLeft =  Point.ofInts (55, 45)
-let area = Area.ofInts (25, 15)
+let points =
+  seq {
+    yield Point.ofInts (55, 45);
+    yield Point.ofInts (45, 45);
+    yield Point.ofInts (45, 15);
+    yield Point.ofInts (10, 5);
+  }
 
-let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
-Rect.create upperLeft area
-  |> Element.ofRect
+points
+  |> Element.ofPolygon
   |> Element.withStyle style
   |> Element.toString
   |> printf "%s"
@@ -35,5 +40,5 @@ Rect.create upperLeft area
 
 ### Output
 ```html
-<rect stroke="green" stroke-width="3" fill="red" opacity="1" x="55" y="45" height="15" width="25"/>
+<polygon stroke="red" stroke-width="3" fill="yellow" opacity="1" points="55,45 45,45 45,15 10,5"/>
 ```
