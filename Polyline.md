@@ -8,7 +8,7 @@ seq<Points>
 
 ## Description
 
-`Polyline` is used to create a [polyline](https://www.w3.org/TR/SVG/polyline.html)
+`Polyline` is used to create a [polyline](https://www.w3.org/TR/SVG/shapes.html#PolylineElement)
 
 ## Functions
 
