@@ -39,4 +39,4 @@ Image.create upperLeft area "image.png"
 
 ### Output
 ```html
-<image stroke="black" stroke-width="1" fill="white" opacity="1" x="55" y="45" height="50" width="100"/>
+<image stroke="black" stroke-width="1" fill="white" opacity="1" x="55" y="45" height="50" width="100" xlink:href="image.png"/>
