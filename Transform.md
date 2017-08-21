@@ -7,7 +7,7 @@ type Transform =
     | Matrix of A: Length * B: Length * C: Length * D: Length * E: Length * F: Length
     | Translate of X: Length * Y: Length option
     | Scale of X: Length * Y: Length option
-    | Rotate of Angle: float * Point: ((Length * Length) option) // TODO: Use point instead of Length*Length
+    | Rotate of Angle: float * Point: ((Length * Length) option)
     | SkewX of Angle: float
     | SkewY of Angle: float
 ```
