@@ -27,7 +27,7 @@ type Path = seq<PathPart>
 
 ## Description
 
-`Path` is used to create a path
+`Path` is used to create a [path](https://www.w3.org/TR/SVG/paths.html)
 
 ## Functions
 
