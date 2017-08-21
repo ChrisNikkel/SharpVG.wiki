@@ -12,7 +12,7 @@ type Ellipse =
 
 ## Description
 
-`Ellipse` is used to create a ellipse
+`Ellipse` is used to create a [SVG ellipse](https://www.w3.org/TR/SVG/shapes.html#EllipseElement)
 
 ## Functions
 
