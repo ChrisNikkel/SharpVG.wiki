@@ -21,7 +21,7 @@ type Text =
 
 ## Description
 
-`Text` is used to create a text block
+`Text` is used to create a [SVG text block](https://www.w3.org/TR/SVG/shapes.html#TextElement)
 
 ## Functions
 
