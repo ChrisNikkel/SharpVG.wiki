@@ -34,7 +34,7 @@ Line.create start finish
   |> Element.ofLine
   |> Element.withStyle style
   |> Element.toString
-  |> printf "%A"
+  |> printf "%s"
 ```
 
 ### Output
