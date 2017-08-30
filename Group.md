@@ -24,9 +24,9 @@ and Body =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Group.ofList` | `List -> Group` |  |
-| `Group.ofArray` | `Array -> Group` |  |
-| `Group.withBody` | `Body -> Group -> Group` |  |
+| `Group.ofList` | `List -> Group` | convert a list of elements into a group SVG block |
+| `Group.ofArray` | `Array -> Group` | convert an array of elements into a group SVG block |
+| `Group.withBody` | `Body -> Group -> Group` | convert a list of elements into a group SVG block |
 | `Group.withTransform` | `Transform -> Group -> Group` |  |
 | `Group.withTransforms` | `seq<Transform> -> Group -> Group` |  |
 | `Group.addTransform` | `Transform -> Group -> Group` |  |
@@ -34,7 +34,7 @@ and Body =
 | `Group.addElement` | `Element -> Group -> Group` |  |
 | `Group.addElements` | `seq<Element> -> Group -> Group` |  |
 | `Group.asCartesian` | `float -> float -> Group -> Group` |  |
-| `Group.toString` | `Group -> string` |  |
+| `Group.toString` | `Group -> string` | convert a group to a string |
 
 ## Usage
 
