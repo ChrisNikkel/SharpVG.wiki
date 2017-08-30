@@ -19,6 +19,7 @@ type Length =
 | Constant | Type | Description |
 | --- | --- | --- |
 | `Length.empty` | Length | zero length |
+| `Length.half` | Length | 50% length |
 | `Length.full` | Length | 100% length |
 
 ## Functions
