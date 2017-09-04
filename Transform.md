@@ -20,15 +20,15 @@ type Transform =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Transform.createMatrix` | `Length * Length * Length * Length * Length * Length -> Transform` |  |
-| `Transform.createTranslate` | `Length -> Transform` |  |
-| `Transform.createScale` | `Length -> Transform` |  |
-| `Transform.createRotate` | `float -> (Length * Length) option -> Transform` |  |
-| `Transform.createSkewX` | `float -> Transform` |  |
-| `Transform.createSkewY` | `float -> Transform` |  |
-| `Transform.withX` | `Length -> Transform -> Transform` |  |
-| `Transform.withY` | `Length -> Transform -> Transform` |  |
-| `Transform.toString` | `Transform -> string` |  |
+| `Transform.createMatrix` | `Length * Length * Length * Length * Length * Length -> Transform` | create a matrix transform |
+| `Transform.createTranslate` | `Length -> Transform` | create a translation transform |
+| `Transform.createScale` | `Length -> Transform` | create a scale transform |
+| `Transform.createRotate` | `float -> (Length * Length) option -> Transform` | create a rotate transform |
+| `Transform.createSkewX` | `float -> Transform` | create a transform to skew the X axis |
+| `Transform.createSkewY` | `float -> Transform` | create a transform to skew the Y axis |
+| `Transform.withX` | `Length -> Transform -> Transform` | used with rotate to add a X attribute |
+| `Transform.withY` | `Length -> Transform -> Transform` | used with rotate, scale, and translate to add a Y attribute |
+| `Transform.toString` | `Transform -> string` | converts the transform to a string |
 
 ## Usage
 
