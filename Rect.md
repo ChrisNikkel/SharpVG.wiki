@@ -39,5 +39,5 @@ Rect.create upperLeft area
 
 ### Output
 ```html
-<rect stroke="green" stroke-width="3" fill="red" opacity="1" x="55" y="45" height="15" width="25"/>
+<rect stroke="green" stroke-width="3" fill="red" opacity="1" x="55" y="45" width="25" height="15"/>
 ```
