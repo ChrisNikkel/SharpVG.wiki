@@ -39,6 +39,7 @@ For a full list of colors refer to the SVG specification [here](https://www.w3.o
 | `Color.ofValues` | `byte * byte * byte -> Color` | creates a color from three bytes (red, green, blue) |
 | `Color.ofPercents` | `float * float * float -> Color` | creates a color from three floats (red, green, blue) |
 | `Color.toString` | `Color -> string` | converts a color to a string |
+| `Colors.toString` | `Colors -> string` | converts a color name to a string |
 
 ## Usage
 
