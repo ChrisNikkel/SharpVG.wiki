@@ -17,7 +17,10 @@ type Polygon =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Polygon.create` | `seq<Points> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
+| `Polygon.create` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
+| `Polygon.ofSeq` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
+| `Polygon.ofList` | `Point list -> Polygon` | create a Polygon with a list of [Points](Point) |
+| `Polygon.ofArray` | `Point [] -> Polygon` | create a Polygon with a array of [Points](Point) |
 | `Polygon.toString` | `Polygon -> string` | convert a Polygon to a string |
 
 ## Usage
@@ -35,10 +38,8 @@ let points =
 let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
 points
-  |> Element.ofPolygon
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.createWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
