@@ -40,9 +40,9 @@ let area2 = Area.ofFloats (25.0, 10.4)
 let point1, point2 = Point.ofInts (10, 10), Point.ofInts(20, 25)
 let area3 = Area.fromPoints point1 point2
 
-printfn "area1 = %A" <| Area.toString area1
-printfn "area2 = %A" <| Area.toString area2
-printfn "area3 = %A" <| Area.toString area3
+printfn "area1 = %s" <| Area.toString area1
+printfn "area2 = %s" <| Area.toString area2
+printfn "area3 = %s" <| Area.toString area3
 ```
 
 ### Output
