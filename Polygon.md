@@ -40,7 +40,7 @@ let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3)
 
 points
   |> Element.createWithStyle style
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
