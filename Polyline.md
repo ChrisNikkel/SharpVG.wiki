@@ -17,7 +17,11 @@ type Polyline =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Polyline.create` | `seq<Points> -> Polyline` | create a Polyline with a sequence of [Points](Point) |
+| `Polyline.create` | `seq<Point> -> Polyline` | create a Polyline with a sequence of [Points](Point) |
+| `Polyline.empty` | `Polyline` | create an empty Polyline |
+| `Polyline.ofSeq` | `seq<Point> -> Polyline` | create a Polyline with a sequence of [Points](Point) |
+| `Polyline.ofList` | `Point list -> Polyline` | create a Polyline with a list of [Points](Point) |
+| `Polyline.ofArray` | `Point [] -> Polyline` | create a Polyline with an array of [Points](Point) |
 | `Polyline.toString` | `Polyline -> string` | convert a Polyline to a string |
 
 ## Usage
@@ -35,10 +39,8 @@ let points =
 let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
 points
-  |> Element.ofPolyline
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.createWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
