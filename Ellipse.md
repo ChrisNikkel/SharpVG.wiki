@@ -25,7 +25,7 @@ type Ellipse =
 
 ### Example
 ```F#
-let center =  Point.ofInts (55, 45)
+let center = Point.ofInts (55, 45)
 let radius = Point.ofInts (5, 1)
 
 let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
