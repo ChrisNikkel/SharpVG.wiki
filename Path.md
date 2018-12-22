@@ -22,7 +22,10 @@ type PathPart =
     | LengthPart of PathPositioning*PathType*Point
     | ClosePath
 
-type Path = seq<PathPart>
+type Path =
+    {
+        PathParts: seq<PathPart>
+    }
 ```
 
 ## Description
@@ -54,10 +57,8 @@ let path =
 let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
 path
-  |> Element.ofPath
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.createWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
