@@ -28,7 +28,7 @@ type Rect =
 let upperLeft =  Point.ofInts (55, 45)
 let area = Area.ofInts (25, 15)
 
-let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0 1.0
 
 Rect.create upperLeft area
   |> Element.createWithStyle style
