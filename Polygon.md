@@ -18,9 +18,10 @@ type Polygon =
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Polygon.create` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
+| `Polygon.empty` | `Polygon` | create an empty Polygon |
 | `Polygon.ofSeq` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
 | `Polygon.ofList` | `Point list -> Polygon` | create a Polygon with a list of [Points](Point) |
-| `Polygon.ofArray` | `Point [] -> Polygon` | create a Polygon with a array of [Points](Point) |
+| `Polygon.ofArray` | `Point [] -> Polygon` | create a Polygon with an array of [Points](Point) |
 | `Polygon.toString` | `Polygon -> string` | convert a Polygon to a string |
 
 ## Usage
