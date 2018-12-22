@@ -59,9 +59,9 @@ let style2 = Style.createNamed color color Length.one 1.0 "Boring"
 
 let styles = seq { yield style1; yield style2; }
 
-printfn "style1 = %A" <| Style.toString style1
-printfn "style2 = %A" <| Style.toCssString style2
-printfn "styles = %A" <| Styles.toString styles
+printfn "style1 = %s" <| Style.toString style1
+printfn "style2 = %s" <| Style.toCssString style2
+printfn "styles = %s" <| Styles.toString styles
 ```
 
 ### Output
