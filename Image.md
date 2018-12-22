@@ -30,9 +30,8 @@ let upperLeft =  Point.ofInts (55, 45)
 let area =  Area.ofInts (100, 50)
 
 Image.create upperLeft area "image.png"
-  |> Element.ofImage
-  |> Element.toString
-  |> printf "%s"
+  |> Element.create
+  |> printf "%A"
 ```
 
 ### Output
