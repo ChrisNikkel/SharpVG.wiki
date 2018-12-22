@@ -28,7 +28,7 @@ type Circle =
 let center =  Point.ofInts (15, 15)
 let radius = Length.ofInt 5
 
-let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0 1.0
 
 Circle.create center radius
   |> Element.createWithStyle style
