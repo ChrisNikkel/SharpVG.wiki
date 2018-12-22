@@ -43,10 +43,8 @@ let radius = Length.ofInt 50
 let style = Style.createNamed color color Length.one 1.0 "Simple"
 
 Circle.create center radius
-  |> Element.create
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%A"
+  |> Element.createWithStyle style
+  |> printf "%O"
 ```
 
 ### Output
