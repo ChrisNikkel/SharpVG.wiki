@@ -43,8 +43,7 @@ let radius = Length.ofInt 50
 let style = Style.create (Name Colors.Violet) (Name Colors.Indigo) (Length.ofInt 3) 1.0
 
 Circle.create center radius
-  |> Element.ofCircle
-  |> Element.withStyle style
+  |> Element.createWithStyle style
   |> Svg.ofElement
   |> Svg.toHtml "Example"
   |> printf "%s"
