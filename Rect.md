@@ -32,7 +32,7 @@ let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 
 
 Rect.create upperLeft area
   |> Element.createWithStyle style
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
