@@ -43,10 +43,8 @@ let upperLeft =  Point.ofInts (55, 45)
 let style = Style.create (Name Colors.White) (Name Colors.Black) (Length.ofInt 1) 1.0
 
 Text.create upperLeft "Hello World!"
-  |> Element.ofText
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.createWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
