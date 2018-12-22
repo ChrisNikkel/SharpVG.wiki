@@ -31,7 +31,7 @@ let finish =  Point.ofInts (60, 9)
 let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0
 
 Line.create start finish
-  |> Element.ofLine
+  |> Element.create
   |> Element.withStyle style
   |> Element.toString
   |> printf "%s"
