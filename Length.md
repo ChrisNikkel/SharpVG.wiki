@@ -42,8 +42,8 @@ type Length =
 let length1 = Length.ofFloat 10.0
 let length2 = Length.full
 
-printfn "length1 = %A" <| Length.toString length1
-printfn "length1 = %A" <| Length.toString length2
+printfn "length1 = %s" <| Length.toString length1
+printfn "length1 = %s" <| Length.toString length2
 ```
 
 ### Output
