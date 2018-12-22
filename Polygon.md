@@ -39,6 +39,7 @@ let points =
 let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
 points
+  |> Polygon.ofSeq
   |> Element.createWithStyle style
   |> printf "%O"
 ```
