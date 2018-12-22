@@ -32,7 +32,7 @@ let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 
 
 Circle.create center radius
   |> Element.createWithStyle style
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
