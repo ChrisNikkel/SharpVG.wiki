@@ -31,7 +31,7 @@ let radius = Length.ofInt 5
 let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0
 
 Circle.create center radius
-  |> Element.ofCircle
+  |> Element.create
   |> Element.withStyle style
   |> Element.toString
   |> printf "%s"
