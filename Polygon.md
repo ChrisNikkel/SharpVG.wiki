@@ -36,7 +36,7 @@ let points =
     yield Point.ofInts (10, 5);
   }
 
-let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0 1.0
 
 points
   |> Polygon.ofSeq
