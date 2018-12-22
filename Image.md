@@ -31,7 +31,7 @@ let area =  Area.ofInts (100, 50)
 
 Image.create upperLeft area "image.png"
   |> Element.create
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
