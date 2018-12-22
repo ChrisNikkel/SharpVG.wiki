@@ -9,6 +9,7 @@ type Style =
         Stroke : Color option;
         StrokeWidth : Length option;
         Opacity: float option;
+        FillOpacity: float option;
         Name: string option;
     }
 ```
@@ -32,12 +33,13 @@ type Style =
 | `Style.withStroke` | `Color -> Style -> Style` | adds a stroke color attribute to a style |
 | `Style.withStrokeWidth` | `Length -> Style -> Style` | adds a stroke width attribute to a style |
 | `Style.withOpacity` | `float -> Style -> Style` | adds a opacity attribute to a style |
-| `Style.create` | `Color -> Color -> Length -> float -> Style` | creates a new style with a fill color, stroke color, stroke width, and opacity |
-| `Style.createNamed` | `Color -> Color -> Length -> float -> name -> Style` | creates a new style with a fill color, stroke color, stroke width, opacity, and a name |
+| `Style.create` | `Color -> Color -> Length -> float -> float -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, and fill opacity |
+| `Style.createNamed` | `Color -> Color -> Length -> float -> name -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, fill opacity, and a name |
 | `Style.createWithFill` | `Color -> Style` | creates a style with the specified fill color |
 | `Style.createWithStroke` | `Color -> Style` | creates a style with the specified stroke color |
 | `Style.createWithStrokeWidth` | `Length -> Style` | creates a style with the specified stroke width |
-| `Style.createWithOpacity` | `Color -> Style` | creates a style with the specified opacity |
+| `Style.createWithOpacity` | `Color -> Style` | creates a style with the specified stroke opacity |
+| `Style.createWithFillOpacity` | `Color -> Style` | creates a style with the specified fill opacity |
 | `Style.isNamed` | `Style -> bool` | returns true if the style is named |
 | `Style.toString` | `Style -> string` | converts a style to a string appropriate for attributes |
 | `Style.toCssString` | `Style -> string` | converts a style to a string appropriate for css |
@@ -55,7 +57,7 @@ let style1 =
     |> Style.withOpacity 0.5
 
 let color = Color.ofPercents (0.5, 0.5, 0.5)
-let style2 = Style.createNamed color color Length.one 1.0 "Boring"
+let style2 = Style.createNamed color color Length.one 1.0 1.0 "Boring"
 
 let styles = seq { yield style1; yield style2; }
 
