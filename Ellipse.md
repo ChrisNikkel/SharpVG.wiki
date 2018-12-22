@@ -28,7 +28,7 @@ type Ellipse =
 let center = Point.ofInts (55, 45)
 let radius = Point.ofInts (5, 1)
 
-let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0 1.0
 
 Ellipse.create center radius
   |> Element.ofEllipseWithStyle style
