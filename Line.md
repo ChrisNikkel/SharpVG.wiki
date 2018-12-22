@@ -28,7 +28,7 @@ type Line =
 let start = Point.ofInts (5, 0)
 let finish =  Point.ofInts (60, 9)
 
-let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Cyan) (Name Colors.Blue) (Length.ofInt 3) 1.0 1.0
 
 Line.create start finish
   |> Element.createWithStyle style
