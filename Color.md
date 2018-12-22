@@ -49,9 +49,9 @@ let color1 = Color.ofName Colors.Aqua
 let color2 = Color.ofValues (0uy, 125uy, 200uy)
 let color3 = Color.ofPercents (100.0, 25.0, 15.0)
 
-printfn "color1 = %A" <| Color.toString color1
-printfn "color2 = %A" <| Color.toString color2
-printfn "color3 = %A" <| Color.toString color3
+printfn "color1 = %s" <| Color.toString color1
+printfn "color2 = %s" <| Color.toString color2
+printfn "color3 = %s" <| Color.toString color3
 ```
 
 ### Output
