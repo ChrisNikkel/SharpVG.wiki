@@ -3,7 +3,10 @@
 ## Definition
 
 ```F#
-seq<Points>
+type Polyline =
+    {
+        Points: seq<Point>
+    }
 ```
 
 ## Description
