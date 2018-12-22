@@ -44,7 +44,7 @@ let style = Style.create (Name Colors.White) (Name Colors.Black) (Length.ofInt 1
 
 Text.create upperLeft "Hello World!"
   |> Element.createWithStyle style
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
