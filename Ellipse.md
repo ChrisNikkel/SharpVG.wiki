@@ -32,7 +32,7 @@ let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 
 
 Ellipse.create center radius
   |> Element.ofEllipseWithStyle style
-  |> printf "%A"
+  |> printf "%O"
 ```
 
 ### Output
