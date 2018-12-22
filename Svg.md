@@ -40,7 +40,7 @@ type Svg = {
 ```F#
 let center = Point.ofInts (60, 60)
 let radius = Length.ofInt 50
-let style = Style.create (Name Colors.Violet) (Name Colors.Indigo) (Length.ofInt 3) 1.0
+let style = Style.create (Name Colors.Violet) (Name Colors.Indigo) (Length.ofInt 3) 1.0 1.0
 
 Circle.create center radius
   |> Element.createWithStyle style
