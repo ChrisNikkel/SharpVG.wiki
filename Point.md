@@ -39,9 +39,9 @@ let point2 = Point.ofFloats (25.0, 10.4)
 let length1, length2 = Length.ofEm 5.5, Length.ofEm 10.3
 let point3 = Point.create length1 length2
 
-printfn "point1 = %A" <| Point.toString point1
-printfn "point2 = %A" <| Point.toString point2
-printfn "point3 = %A" <| Point.toString point3
+printfn "point1 = %s" <| Point.toString point1
+printfn "point2 = %s" <| Point.toString point2
+printfn "point3 = %s" <| Point.toString point3
 ```
 
 ### Output
