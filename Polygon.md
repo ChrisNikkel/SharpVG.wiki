@@ -3,7 +3,10 @@
 ## Definition
 
 ```F#
-seq<Points>
+type Polygon =
+    {
+        Points: seq<Point>
+    }
 ```
 
 ## Description
