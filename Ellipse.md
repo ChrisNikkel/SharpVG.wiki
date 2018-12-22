@@ -31,10 +31,8 @@ let radius = Point.ofInts (5, 1)
 let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
 
 Ellipse.create center radius
-  |> Element.ofEllipse
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.ofEllipseWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
