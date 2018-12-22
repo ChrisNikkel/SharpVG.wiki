@@ -31,10 +31,8 @@ let area = Area.ofInts (25, 15)
 let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0
 
 Rect.create upperLeft area
-  |> Element.ofRect
-  |> Element.withStyle style
-  |> Element.toString
-  |> printf "%s"
+  |> Element.ofRectWithStyle style
+  |> printf "%A"
 ```
 
 ### Output
