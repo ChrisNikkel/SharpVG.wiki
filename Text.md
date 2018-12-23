@@ -11,7 +11,7 @@ type TextAnchor =
 
 type Text =
     {
-        UpperLeft: Point
+        Position: Point
         Body: string
         FontFamily: string option
         FontSize: int option
