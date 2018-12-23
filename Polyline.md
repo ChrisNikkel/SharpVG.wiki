@@ -18,7 +18,6 @@ type Polyline =
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Polyline.create` | `seq<Point> -> Polyline` | create a Polyline with a sequence of [Points](Point) |
-| `Polyline.empty` | `Polyline` | create an empty Polyline |
 | `Polyline.ofSeq` | `seq<Point> -> Polyline` | create a Polyline with a sequence of [Points](Point) |
 | `Polyline.ofList` | `Point list -> Polyline` | create a Polyline with a list of [Points](Point) |
 | `Polyline.ofArray` | `Point [] -> Polyline` | create a Polyline with an array of [Points](Point) |
