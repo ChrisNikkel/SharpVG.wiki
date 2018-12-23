@@ -29,6 +29,9 @@ type Style =
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Style.withName` | `Style -> Style` | adds a name to a style |
+| `Style.createWithPen` | `Pen -> Style` | creates a style with a specified stroke [Pen](Pen) |
+| `Style.withStrokePen` | `Pen -> Style -> Style` | adds the stroke with a specified [Pen](Pen) |
+| `Style.withFillPen` | `Pen -> Style -> Style` | adds the fill with a specified [Pen](Pen) |
 | `Style.withFill` | `Color -> Style -> Style` | adds a fill attribute to a style |
 | `Style.withStroke` | `Color -> Style -> Style` | adds a stroke color attribute to a style |
 | `Style.withStrokeWidth` | `Length -> Style -> Style` | adds a stroke width attribute to a style |
