@@ -7,6 +7,7 @@ type Rect =
     {
         UpperLeft: Point
         Size: Area
+        CornerRadius: Point option
     }
 ```
 
@@ -19,8 +20,8 @@ type Rect =
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Rect.create` | `Point -> Area -> Rect` | create a Rect with a specified [Point](Point) for the upper left corner and [Area](Area) |
+| `Rect.withCornerRadius` | `Point -> Rect -> Rect` | add rounded corners with a specific radius defined by a [Point](Point) |
 | `Rect.toString` | `Rect -> string` | convert a Rect to a string |
-
 ## Usage
 
 ### Example
