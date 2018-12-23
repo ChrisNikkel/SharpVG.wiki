@@ -33,10 +33,10 @@ type Pen =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Pen.create` | `Color -> Pen` | creates a Pen with the specified (Color)[Color] |
-| `createWithOpacity` | `Color -> float -> Pen` | creates a Pen with the specified (Color)[Color] and opacity |
-| `createWithWidth` | `Length -> Pen` | creates a Pen with the specified width as a (Length)[Length] |
-| `createWithOpacityAndWidth` | `float -> Length -> Pen` | creates a Pen with the specified (Color)[Color], opacity, and width as a (Length)[Length] |
+| `Pen.create` | `Color -> Pen` | creates a Pen with the specified [Color](Color) |
+| `createWithOpacity` | `Color -> float -> Pen` | creates a Pen with the specified [Color](Color) and opacity |
+| `createWithWidth` | `Length -> Pen` | creates a Pen with the specified width as a [Length](Length) |
+| `createWithOpacityAndWidth` | `float -> Length -> Pen` | creates a Pen with the specified [Color](Color), opacity, and width as a [Length](Length) |
 | `withOpacity` | `float -> Pen -> Pen` | adds an opacity to a Pen |
 | `withWidth` | `Length -> Pen -> Pen` | adds width to a Pen |
 
