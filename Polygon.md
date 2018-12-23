@@ -13,12 +13,12 @@ type Polygon =
 
 `Polygon` is used to create a [SVG polygon](https://www.w3.org/TR/SVG/shapes.html#PolygonElement).
 
+
 ## Functions
 
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Polygon.create` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
-| `Polygon.empty` | `Polygon` | create an empty Polygon |
 | `Polygon.ofSeq` | `seq<Point> -> Polygon` | create a Polygon with a sequence of [Points](Point) |
 | `Polygon.ofList` | `Point list -> Polygon` | create a Polygon with a list of [Points](Point) |
 | `Polygon.ofArray` | `Point [] -> Polygon` | create a Polygon with an array of [Points](Point) |
