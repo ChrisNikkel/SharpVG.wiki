@@ -5,7 +5,7 @@
 ```F#
 type Rect =
     {
-        UpperLeft: Point
+        Position: Point
         Size: Area
         CornerRadius: Point option
     }
@@ -26,12 +26,12 @@ type Rect =
 
 ### Example
 ```F#
-let upperLeft =  Point.ofInts (55, 45)
+let position =  Point.ofInts (55, 45)
 let area = Area.ofInts (25, 15)
 
 let style = Style.create (Name Colors.Red) (Name Colors.Green) (Length.ofInt 3) 1.0 1.0
 
-Rect.create upperLeft area
+Rect.create position area
   |> Element.createWithStyle style
   |> printf "%O"
 ```
