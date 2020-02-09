@@ -3,28 +3,37 @@
 ## Definition
 
 ```F#
-type PathType =
-    | MoveTo
-    | LineTo
-    | HorizontalLineTo
-    | VerticalLineTo
-    | CurveTo
-    | SmoothCurveTo
-    | QuadraticBezierCurveTo
-    | SmoothQuadraticBezierCurveTo
-    | EllipticalArc
-
 type PathPositioning =
     | Relative
     | Absolute
 
+type EllipticalArcPathParameters =
+    {
+        Radius: Point
+        RotationXAxis: float
+        LargeArc: bool
+        Sweep: bool
+        Point: Point
+    }
+
+type ParameterizedPathPart =
+    | HorizontalLineTo of Length seq
+    | VerticalLineTo of Length seq
+    | MoveTo of Point seq
+    | LineTo of Point seq
+    | CubicBezierCurveTo of (Point * Point * Point) seq
+    | SmoothCubicBezierCurveTo of (Point * Point) seq
+    | QuadraticBezierCurveTo of (Point * Point) seq
+    | SmoothQuadraticBezierCurveTo of Point seq
+    | EllipticalArcCurveTo of EllipticalArcPathParameters seq
+
 type PathPart =
-    | LengthPart of PathPositioning*PathType*Point
+    | RelativePathPart of PathPositioning * ParameterizedPathPart
     | ClosePath
 
 type Path =
     {
-        PathParts: seq<PathPart>
+        PathParts: PathPart seq
     }
 ```
 
@@ -37,9 +46,22 @@ type Path =
 | Function | Signature | Description |
 | --- | --- | --- |
 | `Path.empty` | `Path` | create an empty path |
-| `Path.add` | `PathPositioning -> PathType -> Point -> Path -> Path` | add a path part to a [Point](Point) on a path |
-| `Path.addRelative` | `PathType -> Point -> Path` | add a relative path part to a [Point](Point) on a path |
-| `Path.addAbsolute` | `PathType -> Point -> Path` | add a absolute path part to a [Point](Point) on a path |
+| `Path.addHorizontalLineTo` | `PathPositioning -> Length -> Path -> Path` | add a horizontal line of [Length](Length) to a path |
+| `Path.addHorizontalLinesTo` | `PathPositioning -> seq<Length> -> Path -> Path` | add horizontal lines of [Length](Length) to a path |
+| `Path.addVerticallLineTo` | `PathPositioning -> Length -> Path -> Path` | add a vertical line of [Length](Length) to a path |
+| `Path.addVerticalLinesTo` | `PathPositioning -> seq<Length> -> Path -> Path` | add vertical lines of [Length](Length) to a path |
+| `Path.addMoveTo` | `PathPositioning -> Point -> Path -> Path` | add a move to a [Point](Point) to a path |
+| `Path.addMovesTo` | `PathPositioning -> seq<Point> -> Path -> Path` | add moves to some [Points](Point) to a path |
+| `Path.addLineTo` | `PathPositioning -> Point -> Path -> Path` | add a line to a [Point](Point) to a path |
+| `Path.addLinesTo` | `PathPositioning -> seq<Point> -> Path -> Path` | add lines to some [Points](Point) to a path |
+| `Path.addCubicBezierCurveTo` | | |
+| `Path.addCubicBezierCurvesTo` | | |
+| `Path.addSmoothCubicBezierCurveTo` | | |
+| `Path.addSmoothCubicBezierCurvesTo` | | |
+| `Path.addQuadradicBezierCurveTo` | | |
+| `Path.addQuadradicBezierCurvesTo` | | |
+| `Path.addSmoothQuadradicBezierCurveTo` | | |
+| `Path.addSmoothQuadradicBezierCurvesTo` | | |
 | `Path.addClosePath` | `Path -> Path` | close a path |
 | `Path.toString` | `Path -> string` | convert a path to a string |
 
@@ -48,11 +70,11 @@ type Path =
 ### Example
 ```F#
 let path =
-  Path.empty
-    |> Path.addAbsolute PathType.MoveTo (Point.ofInts (10, 10))
-    |> Path.addAbsolute PathType.LineTo (Point.ofInts (20, 10))
-    |> Path.addAbsolute PathType.LineTo (Point.ofInts (25, 25))
-    |> Path.addClosePath
+    Path.empty
+        |> Path.addMoveTo Absolute (Point.ofFloats (10.0, 10.0))
+        |> Path.addLineTo Absolute (Point.ofFloats (90.0, 90.0))
+        |> Path.addVerticalLineTo Absolute (Length.ofFloat 10.0)
+        |> Path.addHorizontalLineTo Absolute (Length.ofFloat 50.0)
  
 let style = Style.create (Name Colors.Yellow) (Name Colors.Red) (Length.ofInt 3) 1.0
 
@@ -63,5 +85,5 @@ path
 
 ### Output
 ```html
-<path stroke="red" stroke-width="3" fill="yellow" opacity="1" d="M10 10 L20 10 L25 25 Z"/>
+<path stroke="red" stroke-width="3" fill="yellow" opacity="1" d="M10,10 L90,90 V10 H50"/>
 ```
