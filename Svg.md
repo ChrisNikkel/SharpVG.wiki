@@ -3,21 +3,22 @@
 ## Definition
 
 ```F#
-type Viewbox = {
+type ViewBox = {
     Minimum: Point
     Size: Area
 }
 
 type Svg = {
     Body: Body
+    Definitions: SvgDefinitions option
     Size: Area option
-    Viewbox: Viewbox option
+    ViewBox: ViewBox option
 }
 ```
 
 ## Description
 
-`Svg` is used to create a SVG snippet or HTML with embedded SVG.
+`Svg` is the top-level container that turns elements (and groups) into an SVG document or a full HTML page. It is used to create an SVG snippet or HTML with embedded SVG.
 
 ## Functions
 
@@ -28,11 +29,12 @@ type Svg = {
 | `Svg.ofArray` | `array<Element> -> Svg` | create a Svg from an array of elements |
 | `Svg.ofElement` | `Element -> Svg` | create a Svg from an [Element](Element) |
 | `Svg.ofGroup` | `Group -> Svg` | create a Svg from a [Group](Group) |
-| `Svg.ofPlot` | `Plot -> Svg` | create a Svg from a [Plot](Plot) |
+| `Svg.ofElementsWithDefinitions` | `SvgDefinitions -> seq<Element> -> Svg` | create a Svg with a definitions block and a sequence of elements as the body |
+| `Svg.withDefinitions` | `SvgDefinitions -> Svg -> Svg` | attach a definitions block (rendered as `<defs>...</defs>`) to a Svg |
 | `Svg.withSize` | `Area -> Svg -> Svg` | add a size to a Svg |
-| `Svg.withViewbox` | `Point -> Area -> Svg -> Svg` | add an offset and size to a Svg |
+| `Svg.withViewBox` | `ViewBox -> Svg -> Svg` | add a viewBox to a Svg |
 | `Svg.toString` | `Svg -> string` | convert a Svg to a string |
-| `Svg.toHtml` | `Svg -> string -> string` | convert a Svg to a html document |
+| `Svg.toHtml` | `string -> Svg -> string` | convert a Svg to an HTML document with the given title |
 
 ## Usage
 
@@ -61,3 +63,42 @@ Circle.create center radius
 </body>
 </html>
 ```
+
+## Definitions (defs)
+
+Reusable content (symbols, filters, gradients, etc.) can be placed in a **definitions** block so it is not rendered directly; reference it by id (e.g. with `<use href="#id">`). Build a **SvgDefinitions** and attach it to the Svg.
+
+- **SvgDefinitions.create** — start an empty definitions block.
+- **SvgDefinitions.addElement** / **SvgDefinitions.addGroup** — add elements or groups to the block (referenced items must have an id, e.g. via `Element.withName`).
+
+### Example: symbol in definitions, use in body
+```F#
+let viewBox = ViewBox.create Point.origin Area.full
+let symbolContent = [ Circle.create Point.origin (Length.ofInt 10) |> Element.create ]
+let circleIconSymbol = Symbol.create viewBox |> Symbol.withBody symbolContent |> Element.createWithName "icon"
+let useEl = Use.create circleIconSymbol Point.origin |> Element.create
+
+let definitions = SvgDefinitions.create |> SvgDefinitions.addElement circleIconSymbol
+let svg = [ useEl ] |> Svg.ofElementsWithDefinitions definitions
+// Or: let svg = [ useEl ] |> Svg.ofSeq |> Svg.withDefinitions definitions
+```
+
+The output will contain `<defs><symbol id="icon">...</symbol></defs>` followed by `<use href="#icon" .../>`.
+
+## Optional: size and viewBox
+
+Use **Svg.withSize** and **Svg.withViewBox** to set the SVG dimensions and coordinate system:
+
+```F#
+let size = Area.ofInts (400, 300)
+let viewBoxMin = Point.ofInts (0, 0)
+let viewBoxSize = Area.ofInts (100, 100)
+let svg =
+    rect |> Svg.ofElement
+    |> Svg.withSize size
+    |> Svg.withViewBox (ViewBox.create viewBoxMin viewBoxSize)
+```
+
+## Pipeline
+
+Shape or [Group](Group) → [Element](Element) (optional [Style](Style)) → Svg (ofElement / ofSeq) → toString or toHtml.

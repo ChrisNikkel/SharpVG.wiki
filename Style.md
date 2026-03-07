@@ -16,7 +16,57 @@ type Style =
 
 ## Description
 
-`Style` is used to decorate SVG elements with colors and pen sizes.  It uses [Color](color) and [Length](Length) to describe its attributes.  Naming styles enables them to be reused and reduces the overall size of the resulting SVG.  
+`Style` is used to decorate SVG elements with colors and pen sizes.  It uses [Color](Color) and [Length](Length) to describe its attributes.  Naming styles enables them to be reused and reduces the overall size of the resulting SVG.
+
+## Recommended: Pens
+
+SharpVG uses **[Pen](Pen)** for stroke and fill in most examples. Build a `Style` from one or two pens, then attach it to an element.
+
+### Creating pens
+
+```F#
+open SharpVG
+
+let blue = Color.ofName Colors.Blue
+let indigo = Color.ofName Colors.Indigo
+let penWidth = Length.ofInt 3
+
+let strokePen = Pen.create blue
+let strokePen2 = Pen.createWithOpacityAndWidth indigo 1.0 penWidth
+
+let p = Pen.cyan
+```
+
+### Style from pens
+
+- **Style.createWithPen** — builds a style with that pen as the **stroke** (fill = None).
+- **Style.withFillPen** — add or replace **fill** with a pen's color and opacity.
+- **Style.withStrokePen** — set **stroke** from a pen on an existing style.
+
+Example: rect with cyan fill and blue stroke:
+
+```F#
+let strokeColor = Color.ofName Colors.Blue
+let fillColor = Color.ofName Colors.Cyan
+let penWidth = Length.ofInt 3
+let strokePen = Pen.createWithOpacityAndWidth strokeColor 1.0 penWidth
+let fillPen = Pen.create fillColor
+let style = Style.createWithPen strokePen |> Style.withFillPen fillPen
+let position = Point.ofInts (10, 10)
+let area = Area.ofInts (50, 50)
+Rect.create position area
+|> Element.createWithStyle style
+|> Element.toString
+```
+
+### Styling flow
+
+```mermaid
+flowchart LR
+    StrokePen[Stroke Pen] --> StyleObj[Style]
+    FillPen[Fill Pen] --> StyleObj
+    StyleObj --> Element[Element]
+```
 
 ## Constants
 
@@ -48,6 +98,16 @@ type Style =
 | `Style.toCssString` | `Style -> string` | converts a style to a string appropriate for css |
 | `Styles.toString` | `Seq<Style> -> Tag` | converts a sequence of styles into a string via CDATA |
 | `Styles.named` | `Seq<Style> -> seq<Style>` | removes all unnamed styles in a sequence |
+
+## Full control: Style.create
+
+When you need explicit fill opacity, stroke width, and both colors in one call, use **Style.create**:
+
+```F#
+Style.create fill stroke strokeWidth opacity fillOpacity
+```
+
+See the `Style` type and module in the codebase for `withFill`, `withStroke`, `withOpacity`, and named styles (for CSS classes).
 
 ## Usage
 
