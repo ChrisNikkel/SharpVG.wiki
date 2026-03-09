@@ -3,10 +3,18 @@
 ## Definition
 
 ```F#
+type AnimateValuesChange = {
+    AttributeName: string
+    AttributeValues: string list
+    AttributeType: AttributeType
+}
+
 type AnimationType =
     | Set of SetChange
     | Animate of AnimateChange
+    | AnimateValues of AnimateValuesChange
     | Transform of From: Transform * To: Transform
+    | TransformValues of transformType: string * values: Transform list
     | Motion of Motion
 
 type Animation = {
@@ -14,6 +22,7 @@ type Animation = {
     Timing: Timing
     Additive: Additive option
     KeyTimes: list<double>
+    KeySplines: list<string>
 }
 ```
 
@@ -27,12 +36,15 @@ SharpVG supports SVG animation via the `Animation` module. Animations can change
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Animation.createTransform` | `Timing -> Transform -> Transform -> Animation` | create a transform animation (e.g. rotate, scale, translate) |
+| `Animation.createTransform` | `Timing -> Transform -> Transform -> Animation` | create a transform animation from one value to another |
+| `Animation.createTransformWithValues` | `Timing -> Transform list -> Animation` | create a transform animation through multiple keyframe values |
 | `Animation.createSet` | `Timing -> AttributeType -> string -> string -> Animation` | discrete attribute change at a specific time |
 | `Animation.createAnimation` | `Timing -> AttributeType -> string -> string -> string -> Animation` | animate an attribute from one value to another |
+| `Animation.createAnimationWithValues` | `Timing -> AttributeType -> string -> string list -> Animation` | animate an attribute through multiple keyframe values |
 | `Animation.createMotion` | `Timing -> Path -> CalculationMode option -> Animation` | animate an element along a path |
 | `Animation.withAdditive` | `Additive -> Animation -> Animation` | set additive mode (e.g. `Additive.Sum`) |
-| `Animation.withKeyTimes` | `list<float> -> Animation -> Animation` | set key times for the animation |
+| `Animation.withKeyTimes` | `list<float> -> Animation -> Animation` | set key times (0.0–1.0) aligned with each value in the values list |
+| `Animation.withKeySplines` | `list<string> -> Animation -> Animation` | set cubic Bézier control points for `calcMode="spline"` (one per interval) |
 | `Animation.addKeyTime` | `float -> Animation -> Animation` | add a key time to the animation |
 
 Timing is created with `Timing.create` (pass a `TimeSpan` for when the animation begins), then optionally configured:
@@ -139,6 +151,39 @@ let animation = Animation.createAnimation timing AttributeType.XML "cy" "50" "25
 
 Use with `Element.withAnimation`; for linked animation use `Element.withHref "#targetId"`.
 
+### Animate with values (multi-keyframe)
+
+Use `createAnimationWithValues` to animate through more than two values. Pair with `withKeyTimes` and optionally `withKeySplines` (for `calcMode="spline"`):
+
+```F#
+// Pulse opacity: 1 → 0.2 → 1 → 0.2 → 1
+let timing = Timing.create (TimeSpan.FromSeconds 0.0)
+    |> Timing.withDuration (TimeSpan.FromSeconds 2.0)
+    |> Timing.withRepetition { RepeatCount = RepeatCountValue.Indefinite; RepeatDuration = None }
+
+let animation =
+    Animation.createAnimationWithValues timing AttributeType.XML "opacity" ["1"; "0.2"; "1"; "0.2"; "1"]
+    |> Animation.withKeyTimes [0.0; 0.25; 0.5; 0.75; 1.0]
+```
+
+### Transform with values (multi-keyframe)
+
+Animate a transform through multiple positions using `createTransformWithValues`. All transforms in the list must be the same type:
+
+```F#
+let pivot = Length.ofInt 50
+let t0 = Transform.createRotate 0.0 pivot pivot
+let t1 = Transform.createRotate 120.0 pivot pivot
+let t2 = Transform.createRotate 240.0 pivot pivot
+let t3 = Transform.createRotate 360.0 pivot pivot
+
+let timing = Timing.create (TimeSpan.FromSeconds 0.0)
+    |> Timing.withDuration (TimeSpan.FromSeconds 3.0)
+    |> Timing.withRepetition { RepeatCount = RepeatCountValue.Indefinite; RepeatDuration = None }
+
+let animation = Animation.createTransformWithValues timing [t0; t1; t2; t3]
+```
+
 ### Motion (path-based)
 
 Animate an element along a path:
@@ -172,4 +217,5 @@ let circle = Circle.create startingPoint radius
 ## Options
 
 - **withAdditive**: `Animation.withAdditive Additive.Sum` for additive animation.
-- **withKeyTimes**: `Animation.withKeyTimes [0.0; 0.25; 0.5; 0.75; 1.0]` for key times.
+- **withKeyTimes**: `Animation.withKeyTimes [0.0; 0.25; 0.5; 0.75; 1.0]` — one entry per value, first must be `0.0`, last must be `1.0`.
+- **withKeySplines**: `Animation.withKeySplines ["0.5 0 0.5 1"; "0.5 0 0.5 1"]` — one Bézier curve per interval (values − 1 entries), requires `calcMode="spline"` (use `CalculationMode.Spline` in `createMotion` or set manually).
