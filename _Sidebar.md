@@ -33,6 +33,6 @@
  - [ClipPath](ClipPath)
  - [Marker](Marker)
 
-## Experimental
+## Animation
  - [Timing](Timing)
  - [Animation](Animation)
