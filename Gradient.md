@@ -10,12 +10,17 @@ type GradientStop =
         Opacity: float option
     }
 
+type SpreadMethod = Pad | Reflect | Repeat
+
 type LinearGradient =
     {
         Id: ElementId
         Point1: Point
         Point2: Point
         GradientUnits: FilterUnits option
+        SpreadMethod: SpreadMethod option
+        GradientTransform: Transform option
+        Href: string option
         Stops: GradientStop list
     }
 
@@ -26,6 +31,9 @@ type RadialGradient =
         Focal: Point option
         Radius: Length
         GradientUnits: FilterUnits option
+        SpreadMethod: SpreadMethod option
+        GradientTransform: Transform option
+        Href: string option
         Stops: GradientStop list
     }
 
@@ -54,6 +62,9 @@ Gradients are paint servers that smoothly transition between colors. They must b
 | --- | --- | --- |
 | `LinearGradient.create` | `ElementId -> Point -> Point -> GradientStop list -> LinearGradient` | create a linear gradient from point1 to point2 with a list of stops |
 | `LinearGradient.withGradientUnits` | `FilterUnits -> LinearGradient -> LinearGradient` | set the gradient coordinate space |
+| `LinearGradient.withSpreadMethod` | `SpreadMethod -> LinearGradient -> LinearGradient` | set how the gradient behaves outside its bounds (`Pad`, `Reflect`, or `Repeat`) |
+| `LinearGradient.withGradientTransform` | `Transform -> LinearGradient -> LinearGradient` | apply a Transform to the gradient coordinate system |
+| `LinearGradient.withHref` | `string -> LinearGradient -> LinearGradient` | inherit stops from another gradient by id |
 
 ## RadialGradient Functions
 
@@ -62,6 +73,9 @@ Gradients are paint servers that smoothly transition between colors. They must b
 | `RadialGradient.create` | `ElementId -> Point -> Length -> GradientStop list -> RadialGradient` | create a radial gradient with a center point, radius, and stops |
 | `RadialGradient.withFocal` | `Point -> RadialGradient -> RadialGradient` | set the focal point (where the gradient originates) |
 | `RadialGradient.withGradientUnits` | `FilterUnits -> RadialGradient -> RadialGradient` | set the gradient coordinate space |
+| `RadialGradient.withSpreadMethod` | `SpreadMethod -> RadialGradient -> RadialGradient` | set how the gradient behaves outside its bounds (`Pad`, `Reflect`, or `Repeat`) |
+| `RadialGradient.withGradientTransform` | `Transform -> RadialGradient -> RadialGradient` | apply a Transform to the gradient coordinate system |
+| `RadialGradient.withHref` | `string -> RadialGradient -> RadialGradient` | inherit stops from another gradient by id |
 
 ## Gradient Functions
 

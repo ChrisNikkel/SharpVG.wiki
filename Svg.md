@@ -78,6 +78,8 @@ Reusable content (symbols, filters, gradients, etc.) can be placed in a **defini
 - **SvgDefinitions.addClipPath** — add a [ClipPath](ClipPath).
 - **SvgDefinitions.addMarker** — add a [Marker](Marker) (arrowhead, etc.).
 - **SvgDefinitions.addFilter** — add a Filter by reference.
+- **SvgDefinitions.addMask** — add a [Mask](Mask).
+- **SvgDefinitions.addPattern** — add a [Pattern](Pattern).
 
 ### Example: symbol in definitions, use in body
 ```F#

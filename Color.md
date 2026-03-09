@@ -10,6 +10,7 @@ type Color =
     | Values of byte * byte * byte
     | Percents of float * float * float
     | Url of string
+    | CurrentColor
 ```
 
 ## Description
@@ -40,6 +41,7 @@ For a full list of colors refer to the SVG specification [here](https://www.w3.o
 | `Color.ofValues` | `byte * byte * byte -> Color` | creates a color from three bytes (red, green, blue) |
 | `Color.ofPercents` | `float * float * float -> Color` | creates a color from three floats (red, green, blue) |
 | `Color.ofUrl` | `string -> Color` | creates a color that references a gradient or paint server by id — renders as `url(#id)` |
+| `Color.currentColor` | `Color` | the CSS `currentColor` value — inherits the element's `color` property |
 | `Color.toString` | `Color -> string` | converts a color to a string |
 | `Colors.toString` | `Colors -> string` | converts a color name to a string |
 

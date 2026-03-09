@@ -31,7 +31,10 @@
 ## Paint Servers & Effects
  - [Gradient](Gradient)
  - [ClipPath](ClipPath)
+ - [Mask](Mask)
+ - [Pattern](Pattern)
  - [Marker](Marker)
+ - [FilterEffect](FilterEffect)
 
 ## Animation
  - [Timing](Timing)

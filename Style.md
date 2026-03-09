@@ -6,6 +6,8 @@
 type StrokeLinecap = ButtLinecap | RoundLinecap | SquareLinecap
 type StrokeLinejoin = MiterLinejoin | RoundLinejoin | BevelLinejoin
 type FillRule = NonZero | EvenOdd
+type Visibility = Visible | Hidden | Collapse
+type Display = Inline | DisplayNone
 
 type Style =
     {
@@ -25,6 +27,10 @@ type Style =
         MarkerStart: string option;
         MarkerMid: string option;
         MarkerEnd: string option;
+        StrokeMiterLimit: float option;
+        Mask: string option;
+        Visibility: Visibility option;
+        Display: Display option;
     }
 ```
 
@@ -110,6 +116,10 @@ flowchart LR
 | `Style.withMarkerStart` | `string -> Style -> Style` | references a [Marker](Marker) by id for the start of a path/line |
 | `Style.withMarkerMid` | `string -> Style -> Style` | references a [Marker](Marker) by id for midpoints of a path |
 | `Style.withMarkerEnd` | `string -> Style -> Style` | references a [Marker](Marker) by id for the end of a path/line |
+| `Style.withStrokeMiterLimit` | `float -> Style -> Style` | sets stroke-miterlimit (caps miter joins) |
+| `Style.withMask` | `string -> Style -> Style` | references a [Mask](Mask) by id — renders as `mask: url(#id)` |
+| `Style.withVisibility` | `Visibility -> Style -> Style` | sets visibility (`Visible`, `Hidden`, or `Collapse`) |
+| `Style.withDisplay` | `Display -> Style -> Style` | sets display (`Inline` or `DisplayNone`) |
 | `Style.create` | `Color -> Color -> Length -> float -> float -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, and fill opacity |
 | `Style.createNamed` | `Color -> Color -> Length -> float -> name -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, fill opacity, and a name |
 | `Style.createWithFill` | `Color -> Style` | creates a style with the specified fill color |
