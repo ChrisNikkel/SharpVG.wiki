@@ -28,6 +28,11 @@
  - [Group](Group)
  - [Transform](Transform)
 
+## Paint Servers & Effects
+ - [Gradient](Gradient)
+ - [ClipPath](ClipPath)
+ - [Marker](Marker)
+
 ## Experimental
  - [Timing](Timing)
  - [Animation](Animation)

@@ -9,11 +9,12 @@ type Color =
     | Hex of int
     | Values of byte * byte * byte
     | Percents of float * float * float
+    | Url of string
 ```
 
 ## Description
 
-`Color` is used to described a color.  There are built in constant colors as well as ways to construct colors from numbers or percentages.
+`Color` is used to described a color.  There are built in constant colors as well as ways to construct colors from numbers or percentages.  The `Url` case references a paint server (gradient or pattern) defined in `<defs>` by its id.
 
 ## Constants
 
@@ -38,6 +39,7 @@ For a full list of colors refer to the SVG specification [here](https://www.w3.o
 | `Color.ofHex` | `int -> Color` | creates a color from an int encoded as rrggbb |
 | `Color.ofValues` | `byte * byte * byte -> Color` | creates a color from three bytes (red, green, blue) |
 | `Color.ofPercents` | `float * float * float -> Color` | creates a color from three floats (red, green, blue) |
+| `Color.ofUrl` | `string -> Color` | creates a color that references a gradient or paint server by id — renders as `url(#id)` |
 | `Color.toString` | `Color -> string` | converts a color to a string |
 | `Colors.toString` | `Colors -> string` | converts a color name to a string |
 

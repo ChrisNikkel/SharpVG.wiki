@@ -3,6 +3,10 @@
 ## Definition
 
 ```F#
+type StrokeLinecap = ButtLinecap | RoundLinecap | SquareLinecap
+type StrokeLinejoin = MiterLinejoin | RoundLinejoin | BevelLinejoin
+type FillRule = NonZero | EvenOdd
+
 type Style =
     {
         Fill : Color option;
@@ -11,6 +15,16 @@ type Style =
         Opacity: float option;
         FillOpacity: float option;
         Name: string option;
+        StrokeLinecap: StrokeLinecap option;
+        StrokeLinejoin: StrokeLinejoin option;
+        StrokeDashArray: float list option;
+        StrokeDashOffset: float option;
+        FillRule: FillRule option;
+        ClipPath: string option;
+        Filter: string option;
+        MarkerStart: string option;
+        MarkerMid: string option;
+        MarkerEnd: string option;
     }
 ```
 
@@ -86,6 +100,16 @@ flowchart LR
 | `Style.withStroke` | `Color -> Style -> Style` | adds a stroke color attribute to a style |
 | `Style.withStrokeWidth` | `Length -> Style -> Style` | adds a stroke width attribute to a style |
 | `Style.withOpacity` | `float -> Style -> Style` | adds a opacity attribute to a style |
+| `Style.withStrokeLinecap` | `StrokeLinecap -> Style -> Style` | sets stroke-linecap (`ButtLinecap`, `RoundLinecap`, or `SquareLinecap`) |
+| `Style.withStrokeLinejoin` | `StrokeLinejoin -> Style -> Style` | sets stroke-linejoin (`MiterLinejoin`, `RoundLinejoin`, or `BevelLinejoin`) |
+| `Style.withStrokeDashArray` | `float list -> Style -> Style` | sets stroke-dasharray (list of dash and gap lengths) |
+| `Style.withStrokeDashOffset` | `float -> Style -> Style` | sets stroke-dashoffset |
+| `Style.withFillRule` | `FillRule -> Style -> Style` | sets fill-rule (`NonZero` or `EvenOdd`) |
+| `Style.withClipPath` | `string -> Style -> Style` | references a [ClipPath](ClipPath) by id — renders as `clip-path: url(#id)` |
+| `Style.withFilter` | `string -> Style -> Style` | references a Filter by id — renders as `filter: url(#id)` |
+| `Style.withMarkerStart` | `string -> Style -> Style` | references a [Marker](Marker) by id for the start of a path/line |
+| `Style.withMarkerMid` | `string -> Style -> Style` | references a [Marker](Marker) by id for midpoints of a path |
+| `Style.withMarkerEnd` | `string -> Style -> Style` | references a [Marker](Marker) by id for the end of a path/line |
 | `Style.create` | `Color -> Color -> Length -> float -> float -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, and fill opacity |
 | `Style.createNamed` | `Color -> Color -> Length -> float -> name -> Style` | creates a new style with a fill color, stroke color, stroke width, stroke opacity, fill opacity, and a name |
 | `Style.createWithFill` | `Color -> Style` | creates a style with the specified fill color |

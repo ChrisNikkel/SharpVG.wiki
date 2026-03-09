@@ -13,6 +13,8 @@ type Svg = {
     Definitions: SvgDefinitions option
     Size: Area option
     ViewBox: ViewBox option
+    Title: string option
+    Description: string option
 }
 ```
 
@@ -33,6 +35,8 @@ type Svg = {
 | `Svg.withDefinitions` | `SvgDefinitions -> Svg -> Svg` | attach a definitions block (rendered as `<defs>...</defs>`) to a Svg |
 | `Svg.withSize` | `Area -> Svg -> Svg` | add a size to a Svg |
 | `Svg.withViewBox` | `ViewBox -> Svg -> Svg` | add a viewBox to a Svg |
+| `Svg.withTitle` | `string -> Svg -> Svg` | add a `<title>` element (improves accessibility) |
+| `Svg.withDescription` | `string -> Svg -> Svg` | add a `<desc>` element (improves accessibility) |
 | `Svg.toString` | `Svg -> string` | convert a Svg to a string |
 | `Svg.toHtml` | `string -> Svg -> string` | convert a Svg to an HTML document with the given title |
 
@@ -69,7 +73,11 @@ Circle.create center radius
 Reusable content (symbols, filters, gradients, etc.) can be placed in a **definitions** block so it is not rendered directly; reference it by id (e.g. with `<use href="#id">`). Build a **SvgDefinitions** and attach it to the Svg.
 
 - **SvgDefinitions.create** — start an empty definitions block.
-- **SvgDefinitions.addElement** / **SvgDefinitions.addGroup** — add elements or groups to the block (referenced items must have an id, e.g. via `Element.withName`).
+- **SvgDefinitions.addElement** / **SvgDefinitions.addGroup** — add elements or groups (referenced items must have an id, e.g. via `Element.withName`).
+- **SvgDefinitions.addGradient** — add a [Gradient](Gradient) (linear or radial).
+- **SvgDefinitions.addClipPath** — add a [ClipPath](ClipPath).
+- **SvgDefinitions.addMarker** — add a [Marker](Marker) (arrowhead, etc.).
+- **SvgDefinitions.addFilter** — add a Filter by reference.
 
 ### Example: symbol in definitions, use in body
 ```F#

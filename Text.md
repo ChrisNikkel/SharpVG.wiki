@@ -9,13 +9,39 @@ type TextAnchor =
     | End
     | Inherit
 
+type TextDecoration =
+    | Underline
+    | StrikeThrough
+
+type WritingMode =
+    | HorizontalTopToBottom
+    | VerticalRightToLeft
+    | VerticalLeftToRight
+
+type FontWeight =
+    | NormalWeight
+    | BoldWeight
+    | BolderWeight
+    | LighterWeight
+    | NumericWeight of int
+
+type FontStyle =
+    | NormalStyle
+    | ItalicStyle
+    | ObliqueStyle
+
 type Text =
     {
         Position: Point
         Body: string
         FontFamily: string option
-        FontSize: int option
+        FontSize: float option
         Anchor: TextAnchor option
+        LetterSpacing: float option
+        Decoration: TextDecoration option
+        WritingMode: WritingMode option
+        FontWeight: FontWeight option
+        FontStyle: FontStyle option
     }
 ```
 
@@ -27,27 +53,34 @@ type Text =
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Text.create` | `Point -> Length -> Text` | create a text block at a specified [Point](Point) for the upper left corner and a string for the body |
-| `Text.withFont` | `string -> int -> Text -> Text` | add a string font family and a integer font size to a text block |
-| `Text.withFontFamily` | `string -> Text -> Text` | add a string font family to a text block |
-| `Text.withFontSize` | `string -> Text -> Text` | add a integer font size to a text block |
-| `Text.withAnchor` | `TextAnchor -> Text -> Text` | add a text anchor to a text block |
+| `Text.create` | `Point -> string -> Text` | create a text block at a specified [Point](Point) with a string body |
+| `Text.withFont` | `string -> float -> Text -> Text` | set both font family and font size |
+| `Text.withFontFamily` | `string -> Text -> Text` | set the font family |
+| `Text.withFontSize` | `float -> Text -> Text` | set the font size |
+| `Text.withFontWeight` | `FontWeight -> Text -> Text` | set the font weight (`NormalWeight`, `BoldWeight`, `BolderWeight`, `LighterWeight`, or `NumericWeight n`) |
+| `Text.withFontStyle` | `FontStyle -> Text -> Text` | set the font style (`NormalStyle`, `ItalicStyle`, or `ObliqueStyle`) |
+| `Text.withAnchor` | `TextAnchor -> Text -> Text` | set the text anchor (horizontal alignment) |
+| `Text.withLetterSpacing` | `float -> Text -> Text` | set the letter spacing |
+| `Text.withDecoration` | `TextDecoration -> Text -> Text` | add text decoration (`Underline` or `StrikeThrough`) |
+| `Text.withWritingMode` | `WritingMode -> Text -> Text` | set the writing mode |
 | `Text.toString` | `Text -> string` | convert a text block to a string |
 
 ## Usage
 
 ### Example
 ```F#
-let position =  Point.ofInts (55, 45)
+let position = Point.ofInts (55, 45)
 
 let style = Style.create (Name Colors.White) (Name Colors.Black) (Length.ofInt 1) 1.0 1.0
 
 Text.create position "Hello World!"
+  |> Text.withFontWeight BoldWeight
+  |> Text.withFontStyle ItalicStyle
   |> Element.createWithStyle style
   |> printf "%O"
 ```
 
 ### Output
 ```html
-<text stroke="black" stroke-width="1" fill="white" opacity="1" x="55" y="45">Hello World!</text>
+<text stroke="black" stroke-width="1" fill="white" opacity="1" x="55" y="45" font-weight="bold" font-style="italic">Hello World!</text>
 ```
