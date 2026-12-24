@@ -26,6 +26,7 @@
 ## Advanced Elements
  - [Path](Path)
  - [Group](Group)
+ - [Graphic](Graphic)
  - [Transform](Transform)
 
 ## Paint Servers & Effects
@@ -35,7 +36,21 @@
  - [Pattern](Pattern)
  - [Marker](Marker)
  - [FilterEffect](FilterEffect)
+ - [Filter](Filter)
+
+## Reuse & Structure
+ - [SvgDefinitions](SvgDefinitions)
+ - [Symbol](Symbol)
+ - [Use](Use)
+ - [Anchor](Anchor)
+ - [ViewBox](ViewBox)
+ - [PreserveAspectRatio](PreserveAspectRatio)
+ - [Script](Script)
 
 ## Animation
  - [Timing](Timing)
  - [Animation](Animation)
+
+## Parsing
+ - [SvgParser](SvgParser)
+ - [RawElement](RawElement)

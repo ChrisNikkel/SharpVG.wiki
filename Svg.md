@@ -3,11 +3,6 @@
 ## Definition
 
 ```F#
-type ViewBox = {
-    Minimum: Point
-    Size: Area
-}
-
 type Svg = {
     Body: Body
     Definitions: SvgDefinitions option
@@ -39,6 +34,7 @@ type Svg = {
 | `Svg.withDescription` | `string -> Svg -> Svg` | add a `<desc>` element (improves accessibility) |
 | `Svg.toString` | `Svg -> string` | convert a Svg to a string |
 | `Svg.toHtml` | `string -> Svg -> string` | convert a Svg to an HTML document with the given title |
+| `Svg.toHtmlWithCss` | `string -> string -> Svg -> string` | convert a Svg to an HTML document with the given title and inline CSS |
 
 ## Usage
 
@@ -77,7 +73,7 @@ Reusable content (symbols, filters, gradients, etc.) can be placed in a **defini
 - **SvgDefinitions.addGradient** — add a [Gradient](Gradient) (linear or radial).
 - **SvgDefinitions.addClipPath** — add a [ClipPath](ClipPath).
 - **SvgDefinitions.addMarker** — add a [Marker](Marker) (arrowhead, etc.).
-- **SvgDefinitions.addFilter** — add a Filter by reference.
+- **SvgDefinitions.addFilter** — add a [Filter](Filter).
 - **SvgDefinitions.addMask** — add a [Mask](Mask).
 - **SvgDefinitions.addPattern** — add a [Pattern](Pattern).
 
@@ -109,6 +105,26 @@ let svg =
     |> Svg.withViewBox (ViewBox.create viewBoxMin viewBoxSize)
 ```
 
+## HTML with CSS
+
+Use `Svg.toHtmlWithCss` to embed a `<style>` block in the generated HTML page:
+
+```F#
+let center = Point.ofInts (60, 60)
+let radius = Length.ofInt 50
+let css = "circle { cursor: pointer; }"
+
+Circle.create center radius
+|> Element.create
+|> Svg.ofElement
+|> Svg.toHtmlWithCss "Example" css
+|> printf "%s"
+```
+
+Pass an empty string `""` for `css` to get the same output as `toHtml`.
+
 ## Pipeline
 
 Shape or [Group](Group) → [Element](Element) (optional [Style](Style)) → Svg (ofElement / ofSeq) → toString or toHtml.
+
+See also: [SvgDefinitions](SvgDefinitions), [ViewBox](ViewBox), [Symbol](Symbol), [Use](Use)

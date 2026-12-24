@@ -98,7 +98,7 @@ flowchart LR
 
 | Function | Signature | Description |
 | --- | --- | --- |
-| `Style.withName` | `Style -> Style` | adds a name to a style |
+| `Style.withName` | `Style -> Style` | adds a name to a style (used as the CSS class or selector). Throws `ArgumentException` if the name contains `{ } ; < @ \ / " '` |
 | `Style.createWithPen` | `Pen -> Style` | creates a style with a specified stroke [Pen](Pen) |
 | `Style.withStrokePen` | `Pen -> Style -> Style` | adds the stroke with a specified [Pen](Pen) |
 | `Style.withFillPen` | `Pen -> Style -> Style` | adds the fill with a specified [Pen](Pen) |

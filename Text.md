@@ -85,6 +85,8 @@ type Text =
 
 `Text` is used to create a [SVG text block](https://www.w3.org/TR/SVG/text.html).
 
+Text bodies (including `TSpan` and `TextPath` bodies) are plain text. Characters such as `<` and `&` are escaped on output, so pass `"a < b"` rather than `"a &lt; b"`, and don't embed markup in a body string.
+
 ## Text Functions
 
 | Function | Signature | Description |
